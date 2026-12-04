@@ -1,14 +1,29 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohammad Allala | Cybersecurity Graduate & .NET Developer</title>
+    <meta name="theme-color" content="#0f1115">
+    <title>Mohammad Allala | Cybersecurity Graduate &amp; .NET Developer</title>
     <meta name="description" content="Mohammad Allala - Cybersecurity Graduate, SOC Analyst Trainee, and C#/.NET Developer.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg: #0f1115;
+            --surface: #161a22;
+            --surface-2: #1d222c;
+            --border: #272d3a;
+            --border-accent: #6b4e22;
+            --border-hover: #9a7336;
+            --accent: #ffb454;
+            --accent-glow: rgba(255, 180, 84, 0.08);
+            --accent-ink: #1a1205;
+            --text: #eceef3;
+            --text-muted: #9aa3b2;
+            --text-soft: #b8c0cd;
+        }
         * {
             margin: 0;
             padding: 0;
@@ -19,26 +34,55 @@
         }
         body {
             font-family: 'Cairo', sans-serif;
-            background: #0b0f14;
-            color: #e6edf3;
+            background: var(--bg);
+            color: var(--text);
             line-height: 1.7;
         }
         a {
             text-decoration: none;
             color: inherit;
         }
+        ul, ol {
+            list-style: none;
+        }
+        address {
+            font-style: normal;
+        }
         .container {
             width: 90%;
             max-width: 1150px;
             margin: auto;
         }
-        /* NAVBAR */
-        nav {
+
+        /* ACCESSIBILITY */
+        .skip-link {
+            position: absolute;
+            top: -60px;
+            inset-inline-start: 10px;
+            background: var(--accent);
+            color: var(--accent-ink);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 700;
+            z-index: 2000;
+            transition: top 0.2s;
+        }
+        .skip-link:focus {
+            top: 10px;
+        }
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        /* SITE HEADER */
+        .site-header {
             position: sticky;
             top: 0;
             z-index: 1000;
-            background: rgba(11, 15, 20, 0.94);
-            border-bottom: 1px solid #1d2733;
+            background: rgba(15, 17, 21, 0.94);
+            border-bottom: 1px solid var(--border);
             backdrop-filter: blur(10px);
         }
         .nav-container {
@@ -50,35 +94,40 @@
         .logo {
             font-size: 22px;
             font-weight: 800;
-            color: #00ff88;
+            color: var(--accent);
         }
         .nav-links {
             display: flex;
             gap: 20px;
-            list-style: none;
             align-items: center;
         }
         .nav-links a {
-            color: #aeb9c6;
+            color: var(--text-muted);
             font-size: 14px;
             transition: 0.3s;
         }
         .nav-links a:hover {
-            color: #00ff88;
+            color: var(--accent);
         }
         .lang-switch {
-            background: #171f28;
-            border: 1px solid #26323e;
-            color: #00ff88;
-            padding: 5px 10px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--accent);
+            padding: 5px 12px;
             border-radius: 5px;
             font-size: 12px;
             cursor: pointer;
             font-weight: bold;
+            font-family: inherit;
         }
+        .lang-switch:hover {
+            border-color: var(--accent);
+        }
+
         /* HERO */
         .hero {
             min-height: 90vh;
+            padding: 0;
             display: flex;
             align-items: center;
             position: relative;
@@ -89,11 +138,11 @@
             position: absolute;
             width: 450px;
             height: 450px;
-            background: rgba(0, 255, 136, 0.06);
+            background: var(--accent-glow);
             border-radius: 50%;
             filter: blur(100px);
             top: 50px;
-            right: -100px;
+            inset-inline-end: -100px;
         }
         .hero-content {
             position: relative;
@@ -103,12 +152,12 @@
         .badge {
             display: inline-block;
             padding: 7px 15px;
-            border: 1px solid #1f704b;
-            color: #00ff88;
+            border: 1px solid var(--border-accent);
+            color: var(--accent);
             border-radius: 30px;
             font-size: 13px;
             margin-bottom: 20px;
-            background: rgba(0, 255, 136, 0.05);
+            background: rgba(255, 180, 84, 0.06);
         }
         .hero h1 {
             font-size: clamp(42px, 7vw, 78px);
@@ -116,16 +165,16 @@
             margin-bottom: 15px;
         }
         .hero h1 span {
-            color: #00ff88;
+            color: var(--accent);
         }
-        .hero h2 {
-            color: #aeb9c6;
+        .hero-subtitle {
+            color: var(--text-muted);
             font-size: clamp(20px, 3vw, 30px);
             font-weight: 500;
             margin-bottom: 25px;
         }
-        .hero p {
-            color: #9ba7b4;
+        .hero-desc {
+            color: var(--text-muted);
             font-size: 17px;
             max-width: 780px;
             margin-bottom: 30px;
@@ -144,21 +193,22 @@
             transition: 0.3s;
         }
         .btn-primary {
-            background: #00ff88;
-            color: #06120c;
+            background: var(--accent);
+            color: var(--accent-ink);
         }
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 255, 136, 0.2);
+            box-shadow: 0 8px 25px rgba(255, 180, 84, 0.22);
         }
         .btn-secondary {
-            border: 1px solid #2b3947;
-            color: #d8e0e8;
+            border: 1px solid var(--border);
+            color: var(--text);
         }
         .btn-secondary:hover {
-            border-color: #00ff88;
-            color: #00ff88;
+            border-color: var(--accent);
+            color: var(--accent);
         }
+
         /* SECTIONS */
         section {
             padding: 90px 0;
@@ -172,28 +222,33 @@
             margin-bottom: 10px;
         }
         .section-title span {
-            color: #00ff88;
+            color: var(--accent);
         }
         .section-title p {
-            color: #8e9aa7;
+            color: var(--text-muted);
         }
+
         /* ABOUT */
         .about-text {
             max-width: 850px;
             margin: auto;
             text-align: center;
-            color: #aeb9c6;
+            color: var(--text-soft);
             font-size: 16px;
         }
-        /* PROJECTS SECTION */
-        .projects-grid {
+
+        /* PROJECTS + CERTIFICATES */
+        .projects-grid,
+        .certificates-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 25px;
         }
-        .project-card {
-            background: #10161d;
-            border: 1px solid #1d2733;
+        .project-card,
+        .certificate-card {
+            height: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: 12px;
             padding: 30px;
             transition: 0.3s;
@@ -201,17 +256,18 @@
             flex-direction: column;
             justify-content: space-between;
         }
-        .project-card:hover {
-            border-color: #245b43;
+        .project-card:hover,
+        .certificate-card:hover {
+            border-color: var(--border-hover);
             transform: translateY(-4px);
         }
         .project-card h3 {
-            color: #00ff88;
+            color: var(--accent);
             font-size: 22px;
             margin-bottom: 10px;
         }
         .project-card p {
-            color: #9ba7b4;
+            color: var(--text-muted);
             font-size: 14px;
             margin-bottom: 15px;
         }
@@ -223,15 +279,15 @@
         }
         .project-tag {
             font-size: 11px;
-            color: #b8c3ce;
-            background: #171f28;
+            color: var(--text-soft);
+            background: var(--surface-2);
             padding: 4px 9px;
             border-radius: 4px;
         }
         .project-link {
             display: inline-block;
-            color: #00ff88;
-            border: 1px solid #276644;
+            color: var(--accent);
+            border: 1px solid var(--border-accent);
             padding: 8px 15px;
             border-radius: 6px;
             font-size: 12px;
@@ -239,495 +295,519 @@
             transition: 0.3s;
         }
         .project-link:hover {
-            background: #00ff88;
-            color: #07130d;
-        }
-        /* CERTIFICATES SECTION */
-        .certificates-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
-        }
-        .certificate-card {
-            background: #10161d;
-            border: 1px solid #1d2733;
-            border-radius: 12px;
-            padding: 30px;
-            transition: 0.3s;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .certificate-card:hover {
-            border-color: #245b43;
-            transform: translateY(-4px);
+            background: var(--accent);
+            color: var(--accent-ink);
         }
         .certificate-card h3 {
-            color: #00ff88;
+            color: var(--accent);
             font-size: 20px;
             margin-bottom: 8px;
         }
         .certificate-card .issuer {
-            color: #d8e0e8;
+            color: var(--text);
             font-size: 13px;
             margin-bottom: 12px;
             font-weight: 600;
         }
         .certificate-card p {
-            color: #9ba7b4;
+            color: var(--text-muted);
             font-size: 14px;
             margin-bottom: 18px;
         }
-        /* FOOTER */
-        footer {
-            border-top: 1px solid #1d2733;
+        .card-action {
+            align-self: flex-start;
+        }
+
+        /* CONTACT */
+        .contact-box {
+            max-width: 750px;
+            margin: auto;
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 12px;
+        }
+        .contact-desc {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* SITE FOOTER */
+        .site-footer {
+            border-top: 1px solid var(--border);
             padding: 25px 0;
             text-align: center;
-            color: #667482;
+            color: #6b7484;
             font-size: 12px;
         }
+
         @media (max-width: 900px) {
-            .projects-grid, .certificates-grid {
+            .projects-grid,
+            .certificates-grid {
                 grid-template-columns: 1fr;
             }
         }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
+        }
     </style>
 </head>
-<body id="body" dir="rtl">
+<body>
 
-    <!-- NAVIGATION -->
-    <nav>
-        <div class="container nav-container">
-            <div class="logo">Mohammad Allala</div>
+    <a href="#main" class="skip-link" data-ar="تخطي إلى المحتوى">Skip to content</a>
+
+    <!-- SITE HEADER + NAVIGATION -->
+    <header class="site-header" id="top">
+        <nav class="container nav-container" aria-label="Main navigation" data-ar-label="التنقل الرئيسي">
+            <a href="#top" class="logo" data-ar="محمد اللالا">Mohammad Allala</a>
             <ul class="nav-links">
-                <li><a href="#about" class="nav-about">About</a></li>
-                <li><a href="#projects" class="nav-projects">Projects</a></li>
-                <li><a href="#certificates" class="nav-certs">Certificates</a></li>
-                <li><a href="#contact" class="nav-contact">Contact</a></li>
-                <li><button class="lang-switch" onclick="toggleLanguage()">AR / EN</button></li>
+                <li><a href="#about" data-ar="عنّي">About</a></li>
+                <li><a href="#projects" data-ar="المشاريع">Projects</a></li>
+                <li><a href="#certificates" data-ar="الشهادات">Certificates</a></li>
+                <li><a href="#contact" data-ar="تواصل معي">Contact</a></li>
+                <li>
+                    <button type="button" class="lang-switch" id="langBtn" aria-label="Switch language to Arabic" data-ar-label="التبديل إلى اللغة الإنجليزية" data-ar="English">العربية</button>
+                </li>
             </ul>
-        </div>
-    </nav>
-
-    <!-- HERO -->
-    <header class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <span class="badge hero-badge">Junior C# / .NET Developer & Cybersecurity Graduate</span>
-                <h1 class="hero-title">Mohammad <span>Allala</span></h1>
-                <h2 class="hero-subtitle">Junior C#/.NET Developer | Cybersecurity Graduate</h2>
-                <p class="hero-desc">
-                    خريج أمن سيبراني ومطور تطبيقات سطح المكتب باستخدام <strong>C# و.NET</strong>. أمتلك خبرة عملية واسعة في بناء الأنظمة والبرمجيات المتقدمة.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary btn-projects-link">View Projects</a>
-                    <a href="#contact" class="btn btn-secondary btn-touch">Contact Me</a>
-                </div>
-            </div>
-        </div>
+        </nav>
     </header>
 
-    <!-- ABOUT -->
-    <section id="about">
+    <!-- MAIN CONTENT -->
+    <main id="main">
+
+        <!-- HERO -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-content">
+                    <p class="badge" data-ar="مطور C# / .NET مبتدئ وخريج أمن سيبراني">Junior C# / .NET Developer &amp; Cybersecurity Graduate</p>
+                    <hgroup>
+                        <h1 id="hero-title" data-ar="محمد <span>اللالا</span>">Mohammad <span>Allala</span></h1>
+                        <p class="hero-subtitle" data-ar="مطور C#/.NET مبتدئ | خريج أمن سيبراني">Junior C#/.NET Developer | Cybersecurity Graduate</p>
+                    </hgroup>
+                    <p class="hero-desc" data-ar="خريج أمن سيبراني ومطور تطبيقات سطح المكتب باستخدام <strong>C# و.NET</strong>. أمتلك خبرة عملية واسعة في بناء الأنظمة والبرمجيات المتقدمة.">Cybersecurity graduate and software developer focused on desktop applications using <strong>C# and .NET</strong>.</p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary" data-ar="عرض المشاريع">View Projects</a>
+                        <a href="#contact" class="btn btn-secondary" data-ar="تواصل معي">Contact Me</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" aria-labelledby="about-title">
+            <div class="container">
+                <header class="section-title">
+                    <h2 id="about-title" data-ar="نبذة <span>عنّي</span>">About <span>Me</span></h2>
+                    <p data-ar="توجهي الحالي وخلفيتي التقنية">My technical background and career focus</p>
+                </header>
+                <p class="about-text" data-ar="أنا خريج أمن سيبراني ومطور برمجيات أتممت مساراً تدريبياً مكثفاً وشاملاً في أساسيات البرمجة، الخوارزميات، هياكل البيانات، البرمجة كائنية التوجه (OOP)، قواعد البيانات SQL، وتطوير تطبيقات C# و .NET.">I am a cybersecurity graduate and software developer who completed an intensive training track covering programming fundamentals, algorithms, data structures, OOP, SQL databases, and C#/.NET application development.</p>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" aria-labelledby="projects-title">
+            <div class="container">
+                <header class="section-title">
+                    <h2 id="projects-title" data-ar="مشاريعي <span>البرمجية</span>">My <span>Projects</span></h2>
+                    <p data-ar="تطبيقات سطح المكتب ومشاريع تطوير الأنظمة">Desktop applications and system development projects</p>
+                </header>
+
+                <ul class="projects-grid">
+                    <li>
+                        <article class="project-card">
+                            <div>
+                                <h3>Text Editor Advance (MyNotepad)</h3>
+                                <p data-ar="محرر نصوص مكتبي متعدد علامات التبويب مع ميزات البحث، الهاش، وتشفير الملفات.">A multi-tab desktop text editor with search, hashing, and file encryption features.</p>
+                                <ul class="project-tags" aria-label="Technologies" data-ar-label="التقنيات">
+                                    <li class="project-tag">C#</li>
+                                    <li class="project-tag">Windows Forms</li>
+                                </ul>
+                            </div>
+                            <a href="https://github.com/mohmmadallala/Text-Editor-Advance-MyNotepad-" target="_blank" rel="noopener noreferrer" class="project-link card-action" data-ar="عرض على GitHub">View on GitHub</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="project-card">
+                            <div>
+                                <h3>DVLD Management System</h3>
+                                <p data-ar="نظام إداري متكامل لرخص القيادة بهندسة متعددة الطبقات (Multi-Layer Architecture).">A complete driving license management system built on a multi-layer architecture.</p>
+                                <ul class="project-tags" aria-label="Technologies" data-ar-label="التقنيات">
+                                    <li class="project-tag">C# .NET</li>
+                                    <li class="project-tag">ADO.NET</li>
+                                </ul>
+                            </div>
+                            <a href="https://github.com/mohmmadallala/DVLD-Project-final" target="_blank" rel="noopener noreferrer" class="project-link card-action" data-ar="عرض على GitHub">View on GitHub</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="project-card">
+                            <div>
+                                <h3>HIDS Lite</h3>
+                                <p data-ar="تطبيق مراقبة أمني لنظام ويندوز لمراقبة العمليات والشبكة والتعديلات الأمنية.">A Windows security monitoring application that tracks processes, network activity, and security-related changes.</p>
+                                <ul class="project-tags" aria-label="Technologies" data-ar-label="التقنيات">
+                                    <li class="project-tag">C#</li>
+                                    <li class="project-tag">ETW</li>
+                                </ul>
+                            </div>
+                            <a href="https://github.com/mohmmadallala/HIDS" target="_blank" rel="noopener noreferrer" class="project-link card-action" data-ar="عرض على GitHub">View on GitHub</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="project-card">
+                            <div>
+                                <h3>Create Cards Queue</h3>
+                                <p data-ar="نظام لإدارة طوابير الانتظار وتوليد تذاكر الخدمة وحساب وقت الانتظار.">A system for managing waiting queues, generating service tickets, and calculating waiting time.</p>
+                                <ul class="project-tags" aria-label="Technologies" data-ar-label="التقنيات">
+                                    <li class="project-tag">C++</li>
+                                    <li class="project-tag" data-ar="هياكل البيانات">Data Structures</li>
+                                </ul>
+                            </div>
+                            <a href="https://github.com/mohmmadallala/create-crads-queue" target="_blank" rel="noopener noreferrer" class="project-link card-action" data-ar="عرض على GitHub">View on GitHub</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="project-card">
+                            <div>
+                                <h3>Management System Bank</h3>
+                                <p data-ar="نظام إدارة مصرفي يدعم الحسابات، الإيداع، السحب، والحوالات المالية.">A banking management system supporting accounts, deposits, withdrawals, and money transfers.</p>
+                                <ul class="project-tags" aria-label="Technologies" data-ar-label="التقنيات">
+                                    <li class="project-tag">C++</li>
+                                    <li class="project-tag">OOP</li>
+                                </ul>
+                            </div>
+                            <a href="https://github.com/mohmmadallala/Managemnt-System-Bank" target="_blank" rel="noopener noreferrer" class="project-link card-action" data-ar="عرض على GitHub">View on GitHub</a>
+                        </article>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- CERTIFICATES -->
+        <section id="certificates" aria-labelledby="certs-title">
+            <div class="container">
+                <header class="section-title">
+                    <h2 id="certs-title" data-ar="<span>الشهادات</span> والدورات">My <span>Certificates</span></h2>
+                    <p data-ar="شهادات الدورات مرتبة حسب أرقام خارطة الطريق">Programming Advices certificates arranged by roadmap course number</p>
+                </header>
+
+                <ol class="certificates-grid">
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="شهادة مسار NCSC التدريبية">NCSC Masar Training Certificate</h3>
+                                <p class="issuer" data-ar='المركز الوطني للأمن السيبراني (NCSC) • <time datetime="2026">2026</time>'>National Cyber Security Center (NCSC) • <time datetime="2026">2026</time></p>
+                                <p data-ar="شهادة تدريبية في مجال الأمن السيبراني.">A training certificate in the field of cybersecurity.</p>
+                            </div>
+                            <a href="NCSC-Masar-Training-Certificate-2026.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="الدورة 5: الخوارزميات وحل المشكلات - المستوى 2">Course 5: Algorithms &amp; Problem Solving Level 2</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="شهادة إتمام الخوارزميات وحل المشكلات المستوى الثاني.">Completion certificate for Algorithms &amp; Problem Solving, Level 2.</p>
+                            </div>
+                            <a href="certification5.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="الدورة 6: مقدمة في البرمجة باستخدام C++ - المستوى 2">Course 6: Introduction to Programming Using C++ Level 2</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="شهادة إتمام مقدمة في البرمجة باستخدام C++ المستوى الثاني.">Completion certificate for Introduction to Programming Using C++, Level 2.</p>
+                            </div>
+                            <a href="certification6.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="الدورة 7: الخوارزميات وحل المشكلات - المستوى 3">Course 7: Algorithms &amp; Problem Solving Level 3</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="شهادة إتمام الخوارزميات وحل المشكلات المستوى الثالث.">Completion certificate for Algorithms &amp; Problem Solving, Level 3.</p>
+                            </div>
+                            <a href="certification7.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="الدورة 8: الخوارزميات وحل المشكلات - المستوى 4">Course 8: Algorithms &amp; Problem Solving Level 4</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="شهادة إتمام الخوارزميات وحل المشكلات المستوى الرابع.">Completion certificate for Algorithms &amp; Problem Solving, Level 4.</p>
+                            </div>
+                            <a href="certification8.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="الدورة 9: أساسيات البرمجة - المستوى 2">Course 9: Foundations Level 2</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="شهادة إتمام أساسيات البرمجة المستوى الثاني.">Completion certificate for Programming Foundations, Level 2.</p>
+                            </div>
+                            <a href="certification9.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="الدورة 10: البرمجة كائنية التوجه كما يجب أن تكون (المفاهيم)">Course 10: OOP As It Should Be (Concepts)</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="شهادة مفاهيم البرمجة كائنية التوجه OOP.">Certificate covering Object-Oriented Programming (OOP) concepts.</p>
+                            </div>
+                            <a href="certification10.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="الدورة 11: البرمجة كائنية التوجه كما يجب أن تكون (التطبيقات)">Course 11: OOP As It Should Be (Applications)</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="شهادة التطبيقات العملية لمفاهيم OOP.">Certificate covering practical applications of OOP concepts.</p>
+                            </div>
+                            <a href="certification11.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="الدورة 12: هياكل البيانات - المستوى 1">Course 12: Data Structures Level 1</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="شهادة إتمام هياكل البيانات المستوى الأول.">Completion certificate for Data Structures, Level 1.</p>
+                            </div>
+                            <a href="certification12.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="الدورة 13: الخوارزميات وحل المشكلات - المستوى 5">Course 13: Algorithms &amp; Problem Solving Level 5</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="شهادة إتمام الخوارزميات وحل المشكلات المستوى الخامس.">Completion certificate for Algorithms &amp; Problem Solving, Level 5.</p>
+                            </div>
+                            <a href="certification13.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="الدورة 14: لغة C# - المستوى 1">Course 14: C# Level 1</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="شهادة إتمام لغة C# المستوى الأول.">Completion certificate for the C# language, Level 1.</p>
+                            </div>
+                            <a href="certification14.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="الدورة 15: قواعد البيانات المستوى 1 (SQL)">Course 15: Database Level 1 (SQL)</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="شهادة مفاهيم وتطبيقات قواعد البيانات SQL.">Certificate covering SQL database concepts and applications.</p>
+                            </div>
+                            <a href="certification15.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="الدورة 16: البرمجة كائنية التوجه كما يجب أن تكون بلغة C#">Course 16: OOP As It Should Be in C#</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="شهادة البرمجة كائنية التوجه باستخدام C#.">Certificate covering Object-Oriented Programming using C#.</p>
+                            </div>
+                            <a href="certification16.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="الدورة 17: تطبيق عملي على مشاريع قواعد بيانات SQL">Course 17: Database SQL Projects Practice</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="شهادة التطبيق العملي لمشاريع قواعد البيانات SQL.">Certificate for hands-on practice with SQL database projects.</p>
+                            </div>
+                            <a href="certification17.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="الدورة 18: ربط قواعد البيانات مع C#">Course 18: C# Database Connectivity</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="شهادة ربط قواعد البيانات مع تطبيقات C# باستخدام ADO.NET.">Certificate for connecting databases to C# applications using ADO.NET.</p>
+                            </div>
+                            <a href="certification18.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="الدورة 19: مشروع حقيقي متكامل (.NET)">Course 19: Full Real Project (.NET)</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="شهادة إتمام المشروع البرمجي العملي الشامل (DVLD).">Completion certificate for the full hands-on software project (DVLD).</p>
+                            </div>
+                            <a href="certification19.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="الدورة 20: برمجة C# - المستوى 2">Course 20: C# Programming Level 2</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="شهادة إتمام برمجة C# المستوى الثاني.">Completion certificate for C# Programming, Level 2.</p>
+                            </div>
+                            <a href="certification20.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="الدورة 21: قواعد البيانات المستوى 2 - المفاهيم و T-SQL">Course 21: Database Level 2 - Concepts &amp; T-SQL</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="المستوى الثاني من لغة الاستعلام في قواعد البيانات مع T-SQL.">Level 2 of database querying with T-SQL.</p>
+                            </div>
+                            <a href="certification21.pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="دورة SOLID: مبادئ SOLID">Course SOLID: Solid Principles</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد أبو هدهود">Programming Advices • Mohammad Abu-Hadhoud</p>
+                                <p data-ar="تعلم المبادئ الخمسة لبناء كود قابل للتوسع بدون تعقيد.">Learn the five principles for building scalable code without added complexity.</p>
+                            </div>
+                            <a href="certification(SOLID).pdf" target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="certificate-card">
+                            <div>
+                                <h3 data-ar="دوره في جيت و جيت هب ">Course Git & Github</h3>
+                                <p class="issuer" data-ar="Programming Advices • محمد الجابر">Programming Advices • Mohammad Al-jaber</p>
+                                <p data-ar="تعلم كيفية كمل الجيب والربط مع المنصة وكيفية الحفاظ على تاريخ المشروع التوافق في العمل مع الزملاء في الفريق.">Learn the five principles for building scalable code without added complexity.</p>
+                            </div>
+                            <a href="course(GitAndGithub).pdf">target="_blank" rel="noopener" class="project-link card-action" data-ar="عرض الشهادة (PDF)">View Certificate (PDF)</a>
+                        </article>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" aria-labelledby="contact-title">
+            <div class="container">
+                <header class="section-title">
+                    <h2 id="contact-title" data-ar="تواصل <span>معي</span>">Get In <span>Touch</span></h2>
+                    <p data-ar="لا تتردد في التواصل لأي فرص عمل أو استفسارات">Feel free to reach out for opportunities</p>
+                </header>
+                <address class="contact-box">
+                    <p class="contact-desc" data-ar="أبحث حالياً عن فرصة عمل كـ Junior C# / .NET Developer أو في مجال الأمن السيبراني.">Currently looking for a Junior C#/.NET Developer opportunity or cybersecurity roles.</p>
+                    <ul class="contact-links">
+                        <li><a href="mailto:mohmmadnallala@gmail.com" class="project-link" data-ar="راسلني">Email Me</a></li>
+                        <li><a href="https://github.com/mohmmadallala" target="_blank" rel="noopener noreferrer" class="project-link">GitHub</a></li>
+                        <li><a href="https://linkedin.com/in/mohmmad-al-lala-6a6545416" target="_blank" rel="noopener noreferrer" class="project-link">LinkedIn</a></li>
+                    </ul>
+                </address>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SITE FOOTER -->
+    <footer class="site-footer">
         <div class="container">
-            <div class="section-title">
-                <h2 class="about-heading">About <span>Me</span></h2>
-                <p class="about-sub">My technical background and career focus</p>
-            </div>
-            <p class="about-text about-body">
-                أنا خريج أمن سيبراني ومطور برمجيات أتممت مساراً تدريبياً مكثفاً وشاملاً في أساسيات البرمجة، الخوارزميات، هياكل البيانات، البرمجة كائنية التوجه (OOP)، قواعد البيانات SQL، وتطوير تطبيقات C# و .NET.
-            </p>
-        </div>
-    </section>
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects">
-        <div class="container">
-            <div class="section-title">
-                <h2 class="projects-heading">My <span>Projects</span></h2>
-                <p class="projects-sub">Desktop applications and system development projects</p>
-            </div>
-
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div>
-                        <h3>Text Editor Advance (MyNotepad)</h3>
-                        <p>محرر نصوص مكتبي متعدد علامات التبويب مع ميزات البحث، الهاش، وتشفير الملفات.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">C#</span>
-                            <span class="project-tag">Windows Forms</span>
-                        </div>
-                    </div>
-                    <a href="https://github.com/mohmmadallala/Text-Editor-Advance-MyNotepad-" target="_blank" class="project-link">View on GitHub</a>
-                </div>
-
-                <div class="project-card">
-                    <div>
-                        <h3>DVLD Management System</h3>
-                        <p>نظام إداري متكامل لرخص القيادة بهندسة متعددة الطبقات (Multi-Layer Architecture).</p>
-                        <div class="project-tags">
-                            <span class="project-tag">C# .NET</span>
-                            <span class="project-tag">ADO.NET</span>
-                        </div>
-                    </div>
-                    <a href="https://github.com/mohmmadallala/DVLD-Project-final" target="_blank" class="project-link">View on GitHub</a>
-                </div>
-
-                <div class="project-card">
-                    <div>
-                        <h3>HIDS Lite</h3>
-                        <p>تطبيق مراقبة أمني لنظام ويندوز لمراقبة العمليات والشبكة والتعديلات الأمنية.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">C#</span>
-                            <span class="project-tag">ETW</span>
-                        </div>
-                    </div>
-                    <a href="https://github.com/mohmmadallala/HIDS" target="_blank" class="project-link">View on GitHub</a>
-                </div>
-
-                <div class="project-card">
-                    <div>
-                        <h3>Create Cards Queue</h3>
-                        <p>نظام لإدارة طوابير الانتظار وتوليد تذاكر الخدمة وحساب وقت الانتظار.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">C++</span>
-                            <span class="project-tag">Data Structures</span>
-                        </div>
-                    </div>
-                    <a href="https://github.com/mohmmadallala/create-crads-queue" target="_blank" class="project-link">View on GitHub</a>
-                </div>
-
-                <div class="project-card">
-                    <div>
-                        <h3>Management System Bank</h3>
-                        <p>نظام إدارة مصرفي يدعم الحسابات، الإيداع، السحب، والحوالات المالية.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">C++</span>
-                            <span class="project-tag">OOP</span>
-                        </div>
-                    </div>
-                    <a href="https://github.com/mohmmadallala/Managemnt-System-Bank" target="_blank" class="project-link">View on GitHub</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CERTIFICATES SECTION -->
-    <section id="certificates">
-        <div class="container">
-            <div class="section-title">
-                <h2 class="certs-heading">My <span>Certificates</span></h2>
-                <p class="certs-sub">Programming Advices certificates arranged by roadmap course number</p>
-            </div>
-
-            <div class="certificates-grid">
-                <!-- NCSC Masar Certificate -->
-                <div class="certificate-card">
-                    <div>
-                        <h3>NCSC Masar Training Certificate</h3>
-                        <div class="issuer">National Cyber Security Center (NCSC) • 2026</div>
-                        <p>شهادة تدريبية في مجال الأمن السيبراني.</p>
-                    </div>
-                    <a href="NCSC-Masar-Training-Certificate-2026.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-
-                <!-- Course 5 -->
-                <div class="certificate-card">
-                    <div>
-                        <h3>Course 5: Algorithms &amp; Problem Solving Level 2</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>شهادة إتمام الخوارزميات وحل المشكلات المستوى الثاني.</p>
-                    </div>
-                    <a href="certification5.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-
-                <!-- Course 6 -->
-                <div class="certificate-card">
-                    <div>
-                        <h3>Course 6: Introduction to Programming Using C++ Level 2</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>شهادة إتمام مقدمة في البرمجة باستخدام C++ المستوى الثاني.</p>
-                    </div>
-                    <a href="certification6.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-
-                <!-- Course 7 -->
-                <div class="certificate-card">
-                    <div>
-                        <h3>Course 7: Algorithms &amp; Problem Solving Level 3</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>شهادة إتمام الخوارزميات وحل المشكلات المستوى الثالث.</p>
-                    </div>
-                    <a href="certification7.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-
-                <!-- Course 8 -->
-                <div class="certificate-card">
-                    <div>
-                        <h3>Course 8: Algorithms &amp; Problem Solving Level 4</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>شهادة إتمام الخوارزميات وحل المشكلات المستوى الرابع.</p>
-                    </div>
-                    <a href="certification8.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-
-                <!-- Course 9 -->
-                <div class="certificate-card">
-                    <div>
-                        <h3>Course 9: Foundations Level 2</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>شهادة إتمام أساسيات البرمجة المستوى الثاني.</p>
-                    </div>
-                    <a href="certification9.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-
-                <!-- Course 10 -->
-                <div class="certificate-card">
-                    <div>
-                        <h3>Course 10: OOP As It Should Be (Concepts)</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>شهادة مفاهيم البرمجة كائنية التوجه OOP.</p>
-                    </div>
-                    <a href="certification10.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-
-                <!-- Course 11 -->
-                <div class="certificate-card">
-                    <div>
-                        <h3>Course 11: OOP As It Should Be (Applications)</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>شهادة التطبيقات العملية لمفاهيم OOP.</p>
-                    </div>
-                    <a href="certification11.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-
-                <!-- Course 12 -->
-                <div class="certificate-card">
-                    <div>
-                        <h3>Course 12: Data Structures Level 1</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>شهادة إتمام هياكل البيانات المستوى الأول.</p>
-                    </div>
-                    <a href="certification12.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-
-                <!-- Course 13 -->
-                <div class="certificate-card">
-                    <div>
-                        <h3>Course 13: Algorithms &amp; Problem Solving Level 5</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>شهادة إتمام الخوارزميات وحل المشكلات المستوى الخامس.</p>
-                    </div>
-                    <a href="certification13.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-
-                <!-- Course 14 -->
-                <div class="certificate-card">
-                    <div>
-                        <h3>Course 14: C# Level 1</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>شهادة إتمام لغة C# المستوى الأول.</p>
-                    </div>
-                    <a href="certification14.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-
-                <!-- Course 15 -->
-                <div class="certificate-card">
-                    <div>
-                        <h3>Course 15: Database Level 1 (SQL)</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>شهادة مفاهيم وتطبيقات قواعد البيانات SQL.</p>
-                    </div>
-                    <a href="certification15.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-
-                <!-- Course 16 -->
-                <div class="certificate-card">
-                    <div>
-                        <h3>Course 16: OOP As It Should Be in C#</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>شهادة البرمجة كائنية التوجه باستخدام C#.</p>
-                    </div>
-                    <a href="certification16.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-
-                <!-- Course 17 -->
-                <div class="certificate-card">
-                    <div>
-                        <h3>Course 17: Database SQL Projects Practice</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>شهادة التطبيق العملي لمشاريع قواعد البيانات SQL.</p>
-                    </div>
-                    <a href="certification17.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-
-                <!-- Course 18 -->
-                <div class="certificate-card">
-                    <div>
-                        <h3>Course 18: C# Database Connectivity</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>شهادة ربط قواعد البيانات مع تطبيقات C# باستخدام ADO.NET.</p>
-                    </div>
-                    <a href="certification18.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-
-                <!-- Course 19 -->
-                <div class="certificate-card">
-                    <div>
-                        <h3>Course 19: Full Real Project (.NET)</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>شهادة إتمام المشروع البرمجي العملي الشامل (DVLD).</p>
-                    </div>
-                    <a href="certification19.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-
-                <!-- Course 20 -->
-                <div class="certificate-card">
-                    <div>
-                        <h3>Course 20: C# Programming Level 2</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>شهادة إتمام برمجة C# المستوى الثاني.</p>
-                    </div>
-                    <a href="certification20.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-                 <div class="certificate-card">
-                    <div>
-                        <h3>Course 21: Database Level2 - Concepts & T-SQL</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>المستوى الثاني من لغة الاستعلام في قواعد البيانات مع T-SQL</p>
-                    </div>
-                    <a href="certification21.pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-                 <div class="certificate-card">
-                    <div>
-                        <h3>Course SOLID: Solid Principles</h3>
-                        <div class="issuer">Programming Advices • Mohammad Abu-Hadhoud</div>
-                        <p>تعلم المبادئ الخمسة لبناء كود قابل للتوسع بدون تعقيد</p>
-                    </div>
-                    <a href="certification(SOLID).pdf" target="_blank" rel="noopener" class="project-link">View Certificate (PDF)</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact">
-        <div class="container">
-            <div class="section-title">
-                <h2 class="contact-heading">Get In <span>Touch</span></h2>
-                <p class="contact-sub">Feel free to reach out for opportunities</p>
-            </div>
-            <div class="contact-box" style="max-width: 750px; margin: auto; text-align: center; background: #10161d; border: 1px solid #1d2733; padding: 40px; border-radius: 12px;">
-                <p class="contact-desc" style="color: #9ba7b4; margin-bottom: 25px;">أبحث حالياً عن فرصة عمل كـ Junior C# / .NET Developer أو في مجال الأمن السيبراني.</p>
-                <div class="contact-links" style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
-                    <a href="mailto:mohmmadnallala@gmail.com" class="project-link">Email Me</a>
-                    <a href="https://github.com/mohmmadallala" target="_blank" class="project-link">GitHub</a>
-                    <a href="https://linkedin.com/in/mohmmad-al-lala-6a6545416" target="_blank" class="project-link">LinkedIn</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Mohammad Allala. All Rights Reserved.</p>
+            <p><small data-ar="&copy; 2026 محمد العلا. جميع الحقوق محفوظة.">&copy; 2026 Mohammad Allala. All Rights Reserved.</small></p>
         </div>
     </footer>
 
     <!-- LANGUAGE SCRIPT -->
     <script>
-        let currentLang = 'ar';
+        (function () {
+            var root = document.documentElement;
+            var metaDesc = document.querySelector('meta[name="description"]');
 
-        function toggleLanguage() {
-            const body = document.getElementById('body');
-            const navAbout = document.querySelector('.nav-about');
-            const navProjects = document.querySelector('.nav-projects');
-            const navCerts = document.querySelector('.nav-certs');
-            const navContact = document.querySelector('.nav-contact');
-            const heroBadge = document.querySelector('.hero-badge');
-            const heroTitle = document.querySelector('.hero-title');
-            const heroSubtitle = document.querySelector('.hero-subtitle');
-            const heroDesc = document.querySelector('.hero-desc');
-            const btnProj = document.querySelector('.btn-projects-link');
-            const btnTouch = document.querySelector('.btn-touch');
-            const aboutHeading = document.querySelector('.about-heading');
-            const aboutSub = document.querySelector('.about-sub');
-            const aboutBody = document.querySelector('.about-body');
-            const projectsHeading = document.querySelector('.projects-heading');
-            const projectsSub = document.querySelector('.projects-sub');
-            const certsHeading = document.querySelector('.certs-heading');
-            const certsSub = document.querySelector('.certs-sub');
-            const contactHeading = document.querySelector('.contact-heading');
-            const contactSub = document.querySelector('.contact-sub');
-            const contactDesc = document.querySelector('.contact-desc');
+            var meta = {
+                en: {
+                    title: 'Mohammad Allala | Cybersecurity Graduate & .NET Developer',
+                    desc: 'Mohammad Allala - Cybersecurity Graduate, SOC Analyst Trainee, and C#/.NET Developer.'
+                },
+                ar: {
+                    title: 'محمد العلا | خريج أمن سيبراني ومطور .NET',
+                    desc: 'محمد العلا - خريج أمن سيبراني، متدرب محلل SOC، ومطور C#/.NET.'
+                }
+            };
 
-            if (currentLang === 'ar') {
-                body.setAttribute('dir', 'ltr');
-                document.documentElement.setAttribute('dir', 'ltr');
-                document.documentElement.setAttribute('lang', 'en');
-                currentLang = 'en';
+            // Save the original English text before any switching
+            var textNodes = document.querySelectorAll('[data-ar]');
+            var labelNodes = document.querySelectorAll('[data-ar-label]');
 
-                navAbout.textContent = 'About';
-                navProjects.textContent = 'Projects';
-                navCerts.textContent = 'Certificates';
-                navContact.textContent = 'Contact';
+            textNodes.forEach(function (el) {
+                el.setAttribute('data-en', el.innerHTML);
+            });
+            labelNodes.forEach(function (el) {
+                el.setAttribute('data-en-label', el.getAttribute('aria-label'));
+            });
 
-                heroBadge.textContent = 'Junior C# / .NET Developer & Cybersecurity Graduate';
-                heroTitle.innerHTML = 'Mohammad <span>Allala</span>';
-                heroSubtitle.textContent = 'Junior C#/.NET Developer | Cybersecurity Graduate';
-                heroDesc.innerHTML = 'Cybersecurity graduate and software developer focused on desktop applications using <strong>C# and .NET</strong>.';
-                
-                btnProj.textContent = 'View Projects';
-                btnTouch.textContent = 'Contact Me';
+            function setLanguage(lang) {
+                var isAr = lang === 'ar';
 
-                aboutHeading.innerHTML = 'About <span>Me</span>';
-                aboutSub.textContent = 'My technical background and career focus';
-                aboutBody.textContent = 'I am a cybersecurity graduate and software developer who completed an intensive training track covering programming fundamentals, algorithms, data structures, OOP, SQL databases, and C#/.NET application development.';
+                root.setAttribute('lang', lang);
+                root.setAttribute('dir', isAr ? 'rtl' : 'ltr');
 
-                projectsHeading.innerHTML = 'My <span>Projects</span>';
-                projectsSub.textContent = 'Desktop applications and system development projects';
+                textNodes.forEach(function (el) {
+                    el.innerHTML = el.getAttribute(isAr ? 'data-ar' : 'data-en');
+                });
+                labelNodes.forEach(function (el) {
+                    el.setAttribute('aria-label', el.getAttribute(isAr ? 'data-ar-label' : 'data-en-label'));
+                });
 
-                certsHeading.innerHTML = 'My <span>Certificates</span>';
-                certsSub.textContent = 'Official completion certificates for all completed courses';
+                document.title = meta[lang].title;
+                if (metaDesc) metaDesc.setAttribute('content', meta[lang].desc);
 
-                contactHeading.innerHTML = 'Get In <span>Touch</span>';
-                contactSub.textContent = 'Feel free to reach out for opportunities';
-                contactDesc.textContent = 'Currently looking for a Junior C#/.NET Developer opportunity or cybersecurity roles.';
-            } else {
-                body.setAttribute('dir', 'rtl');
-                document.documentElement.setAttribute('dir', 'rtl');
-                document.documentElement.setAttribute('lang', 'ar');
-                currentLang = 'ar';
-
-                navAbout.textContent = 'عنّي';
-                navProjects.textContent = 'المشاريع';
-                navCerts.textContent = 'الشهادات';
-                navContact.textContent = 'تواصل معي';
-
-                heroBadge.textContent = 'مطور C# / .NET مبتدئ وخريج أمن سيبراني';
-                heroTitle.innerHTML = 'محمد <span>العلا</span>';
-                heroSubtitle.textContent = 'مطور C#/.NET مبتدئ | خريج أمن سيبراني';
-                heroDesc.innerHTML = 'خريج أمن سيبراني ومطور تطبيقات سطح المكتب باستخدام <strong>C# و.NET</strong>. أمتلك خبرة عملية واسعة في بناء الأنظمة والبرمجيات المتقدمة.';
-                
-                btnProj.textContent = 'عرض المشاريع';
-                btnTouch.textContent = 'تواصل معي';
-
-                aboutHeading.innerHTML = 'نبذة <span>عنّي</span>';
-                aboutSub.textContent = 'توجهي الحالي وخلفيتي التقنية';
-                aboutBody.textContent = 'أنا خريج أمن سيبراني ومطور برمجيات أتممت مساراً تدريبياً مكثفاً وشاملاً في أساسيات البرمجة، الخوارزميات، هياكل البيانات، البرمجة كائنية التوجه (OOP)، قواعد البيانات SQL، وتطوير تطبيقات C# و .NET.';
-
-                projectsHeading.innerHTML = 'مشاريعي <span>البرمجية</span>';
-                projectsSub.textContent = 'تطبيقات سطح المكتب ومشاريع تطوير الأنظمة';
-
-                certsHeading.innerHTML = '<span>الشهادات</span> والدورات';
-                certsSub.textContent = 'شهادات الدورات مرتبة حسب أرقام خارطة الطريق';
-
-                contactHeading.innerHTML = 'تواصل <span>معي</span>';
-                contactSub.textContent = 'لا تتردد في التواصل لأي فرص عمل أو استفسارات';
-                contactDesc.textContent = 'أبحث حالياً عن فرصة عمل كـ Junior C# / .NET Developer أو في مجال الأمن السيبراني.';
+                try { localStorage.setItem('lang', lang); } catch (e) {}
             }
-        }
+
+            document.getElementById('langBtn').addEventListener('click', function () {
+                setLanguage(root.getAttribute('lang') === 'ar' ? 'en' : 'ar');
+            });
+
+            // Restore the saved language (default: English)
+            try {
+                if (localStorage.getItem('lang') === 'ar') setLanguage('ar');
+            } catch (e) {}
+        })();
     </script>
 </body>
 </html>
